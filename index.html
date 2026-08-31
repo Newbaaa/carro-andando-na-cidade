@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animação de Movimento com Fundo Infinito</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #000;
+    }
+
+    /* Container do cenário com animação de fundo em loop */
+    .cenario {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background-image: url('bg.jpg');
+      background-size: cover;
+      background-repeat: repeat-x;
+      background-position: 0 0;
+      animation: moverFundo 8s linear infinite;
+    }
+
+    /* Animação para deslocar o fundo continuamente */
+    @keyframes moverFundo {
+      0% {
+        background-position: 0 0;
+      }
+      100% {
+        background-position: -100vw 0;
+      }
+    }
+
+    /* Estilização base dos veículos */
+    .veiculo {
+      position: absolute;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* Carro ajustado na pista e maior */
+    .carro {
+      width: 420px;
+      height: 210px;
+      background-image: url('car (1).png');
+      bottom: 25px; /* Abaixado para encaixar exatamente na pista */
+      left: 10%;
+    }
+
+    /* Moto maior e posicionada mais à frente */
+    .moto {
+      width: 280px;
+      height: 160px;
+      background-image: url('motobike (1).png');
+      bottom: 10px;
+      left: 58%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cenario">
+    <div class="veiculo carro"></div>
+    <div class="veiculo moto"></div>
+  </div>
+
+</body>
+</html>
